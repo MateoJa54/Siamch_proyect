@@ -1,0 +1,20 @@
+@startuml
+class AlertEventPublisher {
+  +publish(event)
+}
+interface AlertObserver {
+  +onAlertCreated(event)
+}
+class LogNotifier
+class EmailNotifierFake
+class WebhookNotifierFake
+class WaterMonitoringFacade
+class AlertCreatedEvent
+
+AlertObserver <|.. LogNotifier
+AlertObserver <|.. EmailNotifierFake
+AlertObserver <|.. WebhookNotifierFake
+AlertEventPublisher --> AlertObserver
+WaterMonitoringFacade --> AlertEventPublisher : publish
+AlertEventPublisher --> AlertCreatedEvent
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+class StrategyFactory
+class AlertBuilder
+class NotifierFactory
+interface AnomalyDetectionStrategy
+interface AlertObserver
+
+StrategyFactory --> AnomalyDetectionStrategy
+NotifierFactory --> AlertObserver
+AlertBuilder --> Alert
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+interface AnomalyDetectionStrategy {
+  +key()
+  +detect(reading, profile, recent)
+}
+class ThresholdStrategy
+class ZScoreStrategy
+class MockPredictionStrategy
+class StrategyFactory
+class WaterMonitoringFacade
+
+AnomalyDetectionStrategy <|.. ThresholdStrategy
+AnomalyDetectionStrategy <|.. ZScoreStrategy
+AnomalyDetectionStrategy <|.. MockPredictionStrategy
+StrategyFactory --> AnomalyDetectionStrategy
+WaterMonitoringFacade --> StrategyFactory
+@enduml

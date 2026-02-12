@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 210 33% 98%;
+  --fg: 220 24% 14%;
+  --card: 0 0% 100%;
+  --muted: 210 25% 90%;
+  --accent: 191 83% 42%;
+  --ring: 191 83% 42%;
+}
+
+.dark {
+  --bg: 216 28% 10%;
+  --fg: 210 20% 95%;
+  --card: 216 20% 15%;
+  --muted: 220 14% 23%;
+  --accent: 160 84% 39%;
+  --ring: 160 84% 39%;
+}
+
+body {
+  @apply bg-bg text-fg font-body;
+  background-image: radial-gradient(circle at 15% 10%, hsl(var(--accent) / 0.16), transparent 40%),
+    radial-gradient(circle at 85% 20%, hsl(197 100% 50% / 0.12), transparent 35%);
+  min-height: 100vh;
+}

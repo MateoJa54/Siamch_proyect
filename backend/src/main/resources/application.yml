@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: siamch-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/siamch
+    username: siamch
+    password: siamch
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    time-zone: UTC
+
+server:
+  port: 8080
+
+siamch:
+  strategy:
+    default: THRESHOLD
+
+logging:
+  level:
+    com.siamch: INFO

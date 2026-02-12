@@ -1,0 +1,14 @@
+@startuml
+class WaterMonitoringFacade
+class GatewayReadingPayloadAdapter
+class ReadingController
+class IngestReadingCommand
+class ReadingRepositoryPort
+class AlertRepositoryPort
+
+ReadingController --> GatewayReadingPayloadAdapter
+GatewayReadingPayloadAdapter --> IngestReadingCommand
+IngestReadingCommand ..> WaterMonitoringFacade : via handler
+WaterMonitoringFacade --> ReadingRepositoryPort
+WaterMonitoringFacade --> AlertRepositoryPort
+@enduml

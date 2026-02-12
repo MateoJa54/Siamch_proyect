@@ -1,0 +1,29 @@
+@startuml
+interface Command
+interface CommandBus {
+  +dispatch(command)
+}
+interface CommandHandler {
+  +handle(command)
+}
+class SimpleCommandBus
+class IngestReadingCommand
+class AcknowledgeAlertCommand
+class ResolveAlertCommand
+class IngestReadingCommandHandler
+class AcknowledgeAlertCommandHandler
+class ResolveAlertCommandHandler
+class ReadingController
+class AlertController
+
+Command <|.. IngestReadingCommand
+Command <|.. AcknowledgeAlertCommand
+Command <|.. ResolveAlertCommand
+CommandHandler <|.. IngestReadingCommandHandler
+CommandHandler <|.. AcknowledgeAlertCommandHandler
+CommandHandler <|.. ResolveAlertCommandHandler
+CommandBus <|.. SimpleCommandBus
+ReadingController --> CommandBus
+AlertController --> CommandBus
+SimpleCommandBus --> CommandHandler
+@enduml
